@@ -1,45 +1,52 @@
-# Makefile for Feature-3: Static Library Build
+# Makefile for Feature-4: build static (.a) and dynamic (.so) libs
 
 CC = gcc
 CFLAGS = -Iinclude -Wall -Wextra -g
+PICFLAGS = -fPIC
 SRC_DIR = src
 OBJ_DIR = obj
 BIN_DIR = bin
 LIB_DIR = lib
 
-# Source and object files
 SRCS = $(wildcard $(SRC_DIR)/*.c)
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))
 
-UTIL_OBJS = $(OBJ_DIR)/mystrfunctions.o $(OBJ_DIR)/myfilefunctions.o
-MAIN_OBJ  = $(OBJ_DIR)/main.o
+UTIL_SRCS = $(SRC_DIR)/mystrfunctions.c $(SRC_DIR)/myfilefunctions.c
+UTIL_OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(UTIL_SRCS))
+MAIN_OBJ = $(OBJ_DIR)/main.o
 
-# Targets
-.PHONY: all clean dirs
+.PHONY: all clean dirs client client_static client_dynamic lib_static lib_shared
 
-all: client client_static
+all: client_static client_dynamic
 
 dirs:
 	mkdir -p $(OBJ_DIR) $(BIN_DIR) $(LIB_DIR)
 
-# Compile rule
+# compile all objects with PIC (so they can be used for shared library)
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | dirs
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(PICFLAGS) -c $< -o $@
 
-# Build direct client (from Feature-2)
-client: $(UTIL_OBJS) $(MAIN_OBJ) | dirs
-	$(CC) -o $(BIN_DIR)/client $(UTIL_OBJS) $(MAIN_OBJ)
+# static (legacy) client — links objects directly
+client: $(OBJS) | dirs
+	$(CC) -o $(BIN_DIR)/client $(OBJS)
 
-# Build static library from utility objects
-$(LIB_DIR)/libmyutils.a: $(UTIL_OBJS) | dirs
-	ar rcs $@ $(UTIL_OBJS)
-	ranlib $@    # optional, but safe
+# create static library from utility objects
+lib_static: $(UTIL_OBJS) | dirs
+	ar rcs $(LIB_DIR)/libmyutils.a $(UTIL_OBJS)
+	ranlib $(LIB_DIR)/libmyutils.a
 
-# Build client linked against static library
-client_static: $(MAIN_OBJ) $(LIB_DIR)/libmyutils.a | dirs
+# create shared library (dynamic)
+lib_shared: $(UTIL_OBJS) | dirs
+	$(CC) -shared -o $(LIB_DIR)/libmyutils.so $(UTIL_OBJS)
+
+# client_static: link main with static lib
+client_static: lib_static $(MAIN_OBJ) | dirs
 	$(CC) -o $(BIN_DIR)/client_static $(MAIN_OBJ) -L$(LIB_DIR) -lmyutils
 
-# Clean build
+# client_dynamic: link main with shared lib (linker prefers .so)
+client_dynamic: lib_shared $(MAIN_OBJ) | dirs
+	$(CC) -o $(BIN_DIR)/client_dynamic $(MAIN_OBJ) -L$(LIB_DIR) -lmyutils
+
 clean:
-	rm -f $(OBJ_DIR)/*.o $(BIN_DIR)/* $(LIB_DIR)/*.a
+	rm -rf $(OBJ_DIR)/*.o $(BIN_DIR)/* $(LIB_DIR)/*
 
