@@ -49,3 +49,14 @@ This rule defines how the final executable depends on its object files.
 - This confirms that **static linking copies library code into the final binary**, so the program becomes self-contained.  
 - The downside is a larger executable size and no sharing between programs, but the upside is portability (the binary does not need external `.so` files).
 
+## Feature-4: Dynamic Library
+
+### Q1: What is Position-Independent Code (-fPIC) and why is it required?
+Position-Independent Code (PIC) is compiled so the generated machine instructions can be relocated at runtime—they do not assume a fixed load address. Shared libraries must use PIC because the OS loader may load the same library at different virtual addresses in different processes. `-fPIC` instructs the compiler to emit code suitable for inclusion in a shared object.
+
+### Q2: Explain the difference in file size between static and dynamic clients.
+The **static client** contains the machine code of library functions copied into the executable at link time, so its binary is larger. The **dynamic client** contains only references (DT_NEEDED entries) to the shared library; the actual code lives in `libmyutils.so`, so the executable is smaller and code can be shared between processes that use the same .so.
+
+### Q3: What is LD_LIBRARY_PATH and why was it necessary?
+`LD_LIBRARY_PATH` is an environment variable that tells the dynamic loader (ld.so) additional directories to search for shared libraries at runtime. Setting `export LD_LIBRARY_PATH=/path/to/project/lib:$LD_LIBRARY_PATH` was necessary because the loader does not know about project-local library directories by default. This shows the loader is responsible for locating and mapping shared objects before program execution; without finding them the program fails to start.
+
