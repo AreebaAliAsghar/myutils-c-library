@@ -60,3 +60,26 @@ The **static client** contains the machine code of library functions copied into
 ### Q3: What is LD_LIBRARY_PATH and why was it necessary?
 `LD_LIBRARY_PATH` is an environment variable that tells the dynamic loader (ld.so) additional directories to search for shared libraries at runtime. Setting `export LD_LIBRARY_PATH=/path/to/project/lib:$LD_LIBRARY_PATH` was necessary because the loader does not know about project-local library directories by default. This shows the loader is responsible for locating and mapping shared objects before program execution; without finding them the program fails to start.
 
+## Feature-5: Creating and Accessing Man Pages
+
+In this feature, I extended the project with proper documentation and an installation workflow.  
+
+### Man Page Content
+I created individual **man pages** for the client program and each library function inside `man/man3/`:
+
+- `client.3` → documents the driver program.  
+- `mystrlen.3`, `mystrcpy.3`, `mystrncpy.3`, `mystrcat.3` → string utility functions.  
+- `wordCount.3`, `mygrep.3` → file utility functions.  
+
+Each page contains the standard groff sections:
+- `.TH` (title header)  
+- `.SH NAME` (name and one-line description)  
+- `.SH SYNOPSIS` (usage / function prototype)  
+- `.SH DESCRIPTION` (detailed explanation)  
+- `.SH AUTHOR` (my name and email)  
+
+I verified correctness using:
+```bash
+man -l man/man3/client.3
+man -l man/man3/mystrlen.3
+
