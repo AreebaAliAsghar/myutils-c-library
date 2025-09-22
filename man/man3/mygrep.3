@@ -1,0 +1,14 @@
+.TH MYGREP 3 "2025-09-22" "libmyutils" "File Functions Manual"
+.SH NAME
+mygrep \- search for matching lines in a file
+.SH SYNOPSIS
+.B int mygrep(FILE *fp, const char *search_str, char ***matches);
+.SH DESCRIPTION
+The \fBmygrep\fR() function searches the open file \fIfp\fR for lines
+containing the string \fIsearch_str\fR. It allocates an array of matching
+lines and stores it in \fImatches\fR (caller must free).
+.SH RETURN VALUE
+Returns the number of matches found, or -1 on failure.
+.SH AUTHOR
+Areeba Ali <areebaali054@gmail.com>
+

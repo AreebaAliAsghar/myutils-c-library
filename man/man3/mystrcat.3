@@ -1,0 +1,14 @@
+.TH MYSTRCAT 3 "2025-09-22" "libmyutils" "String Functions Manual"
+.SH NAME
+mystrcat \- concatenate strings
+.SH SYNOPSIS
+.B int mystrcat(char *dest, const char *src);
+.SH DESCRIPTION
+The \fBmystrcat\fR() function appends the string \fIsrc\fR to the end
+of \fIdest\fR. The destination buffer must contain a NUL-terminated
+string and have enough space for the result.
+.SH RETURN VALUE
+Returns 0 on success, -1 if parameters are invalid.
+.SH AUTHOR
+Areeba Ali <areebaali054@gmail.com>
+

@@ -1,0 +1,15 @@
+.TH WORDCOUNT 3 "2025-09-22" "libmyutils" "File Functions Manual"
+.SH NAME
+wordCount \- count lines, words, and characters in a file
+.SH SYNOPSIS
+.B int wordCount(FILE *file, int *lines, int *words, int *chars);
+.SH DESCRIPTION
+The \fBwordCount\fR() function reads from an open file stream and counts
+the number of lines, words, and characters. Results are stored in the
+variables referenced by the pointers \fIlines\fR, \fIwords\fR,
+and \fIchars\fR.
+.SH RETURN VALUE
+Returns 0 on success, -1 on failure.
+.SH AUTHOR
+Areeba Ali <areebaali054@gmail.com>
+

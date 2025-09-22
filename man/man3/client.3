@@ -1,0 +1,24 @@
+.TH CLIENT 3 "2025-09-22" "BSDSF23M029-OS-A01" "Client Utility"
+.SH NAME
+client \- driver program demonstrating libmyutils functions
+.SH SYNOPSIS
+.B client
+[\fIfile\fR]
+.SH DESCRIPTION
+\fBclient\fR is a small demonstration program that uses the \fIlibmyutils\fR
+library to show string and file utilities (mystrlen, mystrcpy, mystrncpy,
+mystrcat, wordCount, mygrep).  It reads a test file (if provided) and prints
+diagnostic output showing library functionality.
+.SH OPTIONS
+.TP
+\fB-h\fR
+Show brief help and exit.
+.SH EXAMPLES
+.TP
+Run default tests (test.txt is auto-created by the driver):
+.B client
+.TP
+Run using a file:
+.B client input.txt
+.SH AUTHOR
+Areeba Ali \<areebaali054@gmail.com\>
